@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalMinds AI - Proactive Companion</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar for History -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fa-solid fa-brain"></i>
+                <h2>LocalMinds</h2>
+            </div>
+
+            <button id="new-chat-btn" class="new-chat-btn">
+                <i class="fa-solid fa-plus"></i> New Chat
+            </button>
+
+            <div class="sessions-list" id="sessions-list">
+                <!-- Sessions injected here -->
+                <div class="session-item active">Loading...</div>
+            </div>
+
+            <div class="sidebar-footer">
+                <p>Ready • Online</p>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-area">
+            <header class="chat-header">
+                <div class="header-info">
+                    <h3 id="current-chat-title">New Conversation</h3>
+                    <span class="status-badge online">AI Active</span>
+                </div>
+                <div class="header-actions">
+                    <button id="server-status-btn" title="Check Server"><i class="fa-solid fa-server"></i></button>
+                </div>
+            </header>
+
+            <div id="chat-box" class="chat-box">
+                <!-- Messages go here -->
+                <div class="ai-greeting">
+                    <i class="fa-solid fa-robot"></i>
+                    <p>Hello! I'm LocalMinds, your AI companion. How can I support you today?</p>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <div class="input-wrapper">
+                    <textarea id="user-input" placeholder="Type a message..." rows="1"></textarea>
+                    <button id="send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

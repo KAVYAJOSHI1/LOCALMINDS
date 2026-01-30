@@ -1,0 +1,13 @@
+venv/
+__pycache__/
+*.pyc
+*.bin
+*.gguf
+*.log
+journal.db
+journal_chroma/
+flutter_app/build/
+flutter_app/.dart_tool/
+.idea/
+.vscode/
+.DS_Store

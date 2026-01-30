@@ -1,0 +1,37 @@
+
+// This is a partial overwrite / refactor of Critical sections in home_screen.dart
+// I will apply this via multi_replace in chunks.
+
+// 1. Change _currentSessionId type
+// int? _currentSessionId; -> dynamic _currentSessionId; (supports int for local, String for server)
+
+// 2. Update _loadSessions
+// if (_useServerMode) {
+//     final sessions = await _apiService.getSessions();
+//     setState(() => _sessions = sessions.map((s) => {"id": s['id'], "title": s['title']}).toList());
+// } else { ... existing dbHelper logic ... }
+
+// 3. Update _loadSession
+// if (_useServerMode) {
+//    final msgs = await _apiService.getMessages(sessionId.toString());
+//    setState(() { ... map msgs ... });
+// } else { ... existing ... }
+
+// 4. Update _saveMessage (Creation logic)
+// if (_currentSessionId == null) {
+//    if (_useServerMode) {
+//        final sess = await _apiService.createSessionV2(title);
+//        _currentSessionId = sess['id'];
+//    } else {
+//        _currentSessionId = await _dbHelper.createSession(title);
+//    }
+//    _loadSessions();
+// }
+// if (_useServerMode) {
+//    // Server saves user message automatically via /chat endpoint! 
+//    // We DO NOT need to save 'user' message explicitly to server API, 
+//    // BUT we do need to update local UI state.
+//    // The /chat endpoint saves user message + assistant reply.
+// } else {
+//    await _dbHelper.insertMessage(...)
+// }
